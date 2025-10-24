@@ -35,6 +35,7 @@ export const Translator: React.FC<TranslatorProps> = ({
   user,
 }) => {
   const [sourceText, setSourceText] = useState("");
+  const [pending, setPending] = useState(false);
   const [translations, setTranslations] = useState<translatorParams[]>([]);
   const [direction, setDirection] = useState<"en-to-lang" | "lang-to-en">(
     "en-to-lang"
@@ -51,6 +52,7 @@ export const Translator: React.FC<TranslatorProps> = ({
     if (!sourceText.trim()) return;
 
     setError(null);
+    setPending(true);
 
     if (!user.isPro && language?.pro) {
       setError("Select language is only available for PRO members");
@@ -71,10 +73,13 @@ export const Translator: React.FC<TranslatorProps> = ({
         userId: user.id,
         selectedLanguage: selectedLanguage,
       });
+      setSourceText("");
+      setPending(false);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "An unknown error occurred."
       );
+      setPending(false);
     }
   };
 
