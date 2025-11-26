@@ -13,6 +13,7 @@ import { User } from "@/types";
 import { Button } from "@/components/ui/button";
 import { clearUserSession } from "@/services/auth/user";
 import { auth } from "@/services/firebase";
+import { polarPortal } from "@/services/polar";
 
 const Header = ({ user }: { user: User | null }) => {
   const [scrolled, setScrolled] = useState(false);
@@ -79,6 +80,18 @@ const Header = ({ user }: { user: User | null }) => {
                       {user.name}
                     </span>
                   </span>
+                )}
+                {user.isPro && (
+                  <Button
+                    className="w-fit mr-2"
+                    onClick={() =>
+                      polarPortal({
+                        externalCustomerId: user.id,
+                      })
+                    }
+                  >
+                    Your Portal
+                  </Button>
                 )}
                 <Button className="w-fit" onClick={logout}>
                   Logout

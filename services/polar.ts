@@ -5,6 +5,7 @@ import { doc, updateDoc } from "firebase/firestore";
 
 import { db } from "@/services/firebase";
 import { getUser } from "@/services/getUser";
+import { redirect } from "next/navigation";
 
 const polar = new Polar({
   accessToken: process.env.POLAR_ACCESS_TOKEN,
@@ -12,10 +13,18 @@ const polar = new Polar({
   // serverURL:
 });
 
-export async function Checkout() {
+export async function Checkout({
+  externalCustomerId,
+  customerEmail,
+}: {
+  externalCustomerId: string;
+  customerEmail: string;
+}) {
   const result = await polar.checkouts.create({
     products: [process.env.POLAR_PRODUCT_ID!],
     successUrl: `${process.env.NEXT_PUBLIC_URL}/dashboard`,
+    externalCustomerId,
+    customerEmail,
   });
 
   // console.log(result);
@@ -29,6 +38,18 @@ export async function CheckoutSession({ checkoutId }: { checkoutId: string }) {
 
   // console.log(result);
   return result;
+}
+
+export async function polarPortal({
+  externalCustomerId,
+}: {
+  externalCustomerId: string;
+}) {
+  const result = await polar.customerSessions.create({
+    externalCustomerId,
+  });
+
+  redirect(result.customerPortalUrl);
 }
 
 export async function CheckUserSubscription({ userId }: { userId: string }) {

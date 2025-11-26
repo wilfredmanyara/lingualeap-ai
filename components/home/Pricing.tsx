@@ -59,7 +59,10 @@ const Pricing = ({ user }: { user: User | null }) => {
       if (user.isPro) {
         router.push("/dashboard");
       }
-      await Checkout().then(async (response) => {
+      await Checkout({
+        customerEmail: user.email,
+        externalCustomerId: user.id,
+      }).then(async (response) => {
         console.log("Checkout response:", response.status);
         if (response.status === "open") {
           await updateDoc(doc(db, "users", user.id), {
@@ -165,7 +168,7 @@ const Pricing = ({ user }: { user: User | null }) => {
                 Priority Support
               </li>
             </ul>
-            <Button onClick={checkout}>Start Free Trial</Button>
+            <Button onClick={checkout}>Get Learner</Button>
           </motion.div>
 
           {/* Team/Polyglot Plan */}
