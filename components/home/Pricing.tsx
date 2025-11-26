@@ -6,13 +6,49 @@ import { db } from "@/services/firebase";
 import { Checkout } from "@/services/polar";
 import { User } from "@/types";
 import { doc, updateDoc } from "firebase/firestore";
-
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// Counter animation component defined outside to avoid re-creation
+const PriceCounter = ({ value }: { value: number }) => {
+  const [displayValue, setDisplayValue] = useState(0);
+  const nodeRef = useRef<HTMLSpanElement>(null);
+  gsap.registerPlugin(ScrollTrigger);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: nodeRef.current,
+        start: "top 85%",
+        once: true,
+        onEnter: () => {
+          gsap.to(
+            { val: 0 },
+            {
+              val: value,
+              duration: 1.5,
+              ease: "power2.out",
+              onUpdate: function () {
+                setDisplayValue(Math.ceil(this.targets()[0].val));
+              },
+            }
+          );
+        },
+      });
+    }, nodeRef);
+    return () => ctx.revert();
+  }, [value]);
+
+  return <span ref={nodeRef}>{displayValue}</span>;
+};
 
 const Pricing = ({ user }: { user: User | null }) => {
+  const sectionRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const checkout = async () => {
     try {
@@ -46,111 +82,130 @@ const Pricing = ({ user }: { user: User | null }) => {
   };
   return (
     <section
-      id="pricing"
+      ref={sectionRef}
       className="py-20 lg:py-24 bg-gradient-to-br from-amber-50 to-white dark:from-amber-900/20 dark:to-slate-800/50"
     >
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight">
+          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
             Simple, Transparent Pricing
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-slate-500 dark:text-slate-400">
-            Choose the plan that's right for your language learning journey.
+            Invest in your skills with a plan that fits your goals.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto items-start">
-          {/* Hobby Plan */}
-          <div className="border bg-white dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 rounded-2xl p-8 flex flex-col h-full">
-            <h3 className="text-2xl font-bold">Hobby</h3>
-            <p className="mt-2 text-slate-500 dark:text-slate-400">
-              For casual learners starting their journey.
-            </p>
-            <div className="mt-6">
-              <span className="text-4xl font-extrabold">$0</span>
-              <span className="text-lg font-medium text-slate-500 dark:text-slate-400">
-                {" "}
-                / forever
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {/* Starter Plan */}
+          <motion.div
+            whileHover={{ scale: 1.03 }}
+            className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 flex flex-col"
+          >
+            <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+              Starter
+            </h3>
+            <div className="my-4 flex items-baseline">
+              <span className="text-4xl font-extrabold text-slate-900 dark:text-white">
+                $<PriceCounter value={0} />
               </span>
+              <span className="text-slate-500 ml-1">/mo</span>
             </div>
-            <ul className="mt-8 space-y-4 text-slate-600 dark:text-slate-300 flex-grow">
-              <li className="flex items-center">
-                <Check />
-                <span>
-                  <span className="font-semibold">3</span> Lesson Generations /
-                  Day
-                </span>
+            <p className="text-slate-500 dark:text-slate-400 mb-6">
+              Perfect for trying out the platform.
+            </p>
+            <ul className="space-y-4 mb-8 flex-1">
+              <li className="flex items-center text-slate-600 dark:text-slate-300">
+                <Check />3 AI Lessons per day
               </li>
-              <li className="flex items-center">
+              <li className="flex items-center text-slate-600 dark:text-slate-300">
                 <Check />
-                <span>
-                  <span className="font-semibold">5</span> Conversation Sessions
-                  / Day
-                </span>
-              </li>
-              <li className="flex items-center">
-                <Check />
-                <span>Access to 5 Core Languages</span>
+                Basic Conversations
               </li>
             </ul>
             <Link
-              href="/dashboard"
-              className="mt-8 block w-full text-center px-6 py-3 text-sm font-semibold rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-900 dark:text-white"
+              href={user ? "/dashboard" : "/sign-in"}
+              className="w-full block text-center py-3 px-4 border border-amber-600 text-amber-600 rounded-lg font-semibold hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors"
             >
-              Get Started for Free
+              Get Started
             </Link>
-          </div>
+          </motion.div>
 
           {/* Pro Plan */}
-          <div className="relative border-2 bg-white dark:bg-slate-800/50 border-primary rounded-2xl p-8 flex flex-col h-full">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white px-3 py-1 text-sm font-semibold rounded-full shadow-md">
-              Most Popular
+          <motion.div
+            initial={{ y: 0 }}
+            whileHover={{ scale: 1.05, y: -10 }}
+            className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-xl border-2 border-amber-500 relative flex flex-col"
+          >
+            <div className="absolute top-0 right-0 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">
+              MOST POPULAR
             </div>
-            <h3 className="text-2xl font-bold">Pro</h3>
-            <p className="mt-2 text-slate-500 dark:text-slate-400">
-              For dedicated learners aiming for fluency.
-            </p>
-            <div className="mt-6">
-              <span className="text-4xl font-extrabold">$10</span>
-              <span className="text-lg font-medium text-slate-500 dark:text-slate-400">
-                {" "}
-                / month
+            <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+              Learner
+            </h3>
+            <div className="my-4 flex items-baseline">
+              <span className="text-4xl font-extrabold text-slate-900 dark:text-white">
+                $<PriceCounter value={12} />
               </span>
+              <span className="text-slate-500 ml-1">/mo</span>
             </div>
-            <ul className="mt-8 space-y-4 text-slate-600 dark:text-slate-300 flex-grow">
-              <li className="flex items-center">
+            <p className="text-slate-500 dark:text-slate-400 mb-6">
+              For serious language enthusiasts.
+            </p>
+            <ul className="space-y-4 mb-8 flex-1">
+              <li className="flex items-center text-slate-600 dark:text-slate-300">
                 <Check />
-                <span>
-                  <span className="font-semibold">Unlimited</span> Lesson
-                  Generations
-                </span>
+                Unlimited AI Lessons
               </li>
-              <li className="flex items-center">
+              <li className="flex items-center text-slate-600 dark:text-slate-300">
                 <Check />
-                <span>
-                  <span className="font-semibold">Unlimited</span> Conversation
-                  Practice
-                </span>
+                Advanced Voice Mode
               </li>
-              <li className="flex items-center">
+              <li className="flex items-center text-slate-600 dark:text-slate-300">
                 <Check />
-                <span>
-                  Access to <span className="font-semibold">All</span> Languages
-                </span>
-              </li>
-              <li className="flex items-center">
-                <Check />
-                <span>Voice Input for Conversations</span>
-              </li>
-              <li className="flex items-center">
-                <Check />
-                <span>Priority Support</span>
+                Priority Support
               </li>
             </ul>
-            <Button onClick={checkout} className="mt-8">
-              Upgrade to Pro
-            </Button>
-          </div>
+            <Button onClick={checkout}>Start Free Trial</Button>
+          </motion.div>
+
+          {/* Team/Polyglot Plan */}
+          <motion.div
+            whileHover={{ scale: 1.03 }}
+            className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 flex flex-col"
+          >
+            <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+              Polyglot
+            </h3>
+            <div className="my-4 flex items-baseline">
+              <span className="text-4xl font-extrabold text-slate-900 dark:text-white">
+                $<PriceCounter value={49} />
+              </span>
+              <span className="text-slate-500 ml-1">/year</span>
+            </div>
+            <p className="text-slate-500 dark:text-slate-400 mb-6">
+              Best value for long-term learners.
+            </p>
+            <ul className="space-y-4 mb-8 flex-1">
+              <li className="flex items-center text-slate-600 dark:text-slate-300">
+                <Check />
+                All Learner Features
+              </li>
+              <li className="flex items-center text-slate-600 dark:text-slate-300">
+                <Check />
+                Multi-language Path
+              </li>
+              <li className="flex items-center text-slate-600 dark:text-slate-300">
+                <Check />
+                Downloadable Content
+              </li>
+            </ul>
+            <a
+              href="/"
+              className="w-full block text-center py-3 px-4 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 rounded-lg font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+            >
+              Contact Sales
+            </a>
+          </motion.div>
         </div>
       </div>
     </section>

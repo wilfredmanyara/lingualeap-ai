@@ -19,7 +19,7 @@ export default async function Home() {
 
   return (
     <div>
-      <Hero />
+      <Hero user={user} />
       <Features />
       <Pricing user={user?.id ? fullUser : null} />
       <CTA />

@@ -37,7 +37,7 @@ const DashboardPage = async ({
   return (
     <div className="dashboard">
       <main className="container mx-auto p-4 md:p-8">
-        <div className="items-center justify-center flex">
+        <div className="items-center justify-center flex mt-20">
           <LanguageSelector selectedLanguage={selectedLanguage || "Spanish"} />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mt-10">
