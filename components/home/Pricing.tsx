@@ -147,7 +147,7 @@ const Pricing = ({ user }: { user: User | null }) => {
             </h3>
             <div className="my-4 flex items-baseline">
               <span className="text-4xl font-extrabold text-slate-900 dark:text-white">
-                $<PriceCounter value={12} />
+                $<PriceCounter value={29} />
               </span>
               <span className="text-slate-500 ml-1">/mo</span>
             </div>
