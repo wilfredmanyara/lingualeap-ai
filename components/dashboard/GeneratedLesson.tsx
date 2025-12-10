@@ -39,7 +39,7 @@ export const GeneratedLesson: React.FC<GeneratedLessonProps> = ({
   );
 
   if (!language) return;
-  // console.log(lesson[0]);
+  console.log(lesson);
   return (
     <div className="space-y-6">
       <div className="flex justify-between">
@@ -73,18 +73,17 @@ export const GeneratedLesson: React.FC<GeneratedLessonProps> = ({
         </div>
       </div>
 
-      <SectionCard title="Lesson Overview">
-        <p className="flex justify-between text-lg font-semibold mb-2">
-          <span>Language: {lesson[currentLessonIndex].language}</span>
-          <span>Proficiency: {lesson[currentLessonIndex].proficiency}</span>
-        </p>
-        <span className="text-slate-600 dark:text-slate-300 italic">
-          Topic: {lesson[currentLessonIndex].topic}
-        </span>
-      </SectionCard>
-
-      {lesson.length > 0 && (
+      {lesson.length > 0 && lesson[currentLessonIndex].lessonPlan && (
         <>
+          <SectionCard title="Lesson Overview">
+            <p className="flex justify-between text-lg font-semibold mb-2">
+              <span>Language: {lesson[currentLessonIndex].language}</span>
+              <span>Proficiency: {lesson[currentLessonIndex].proficiency}</span>
+            </p>
+            <span className="text-slate-600 dark:text-slate-300 italic">
+              Topic: {lesson[currentLessonIndex].topic}
+            </span>
+          </SectionCard>
           <SectionCard title="Vocabulary">
             <ul className="space-y-4">
               {lesson[currentLessonIndex].lessonPlan.vocabulary.map(
