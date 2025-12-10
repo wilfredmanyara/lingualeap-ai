@@ -85,28 +85,57 @@ export const GeneratedLesson: React.FC<GeneratedLessonProps> = ({
 
       <SectionCard title="Vocabulary">
         <ul className="space-y-4">
-          {lesson[currentLessonIndex].lessonPlan.vocabulary.map(
-            (item, index) => (
-              <li key={index} className="text-sm space-y-1">
-                <div className="flex items-center gap-2">
-                  <p className="flex-grow">
-                    <strong className="font-medium text-slate-800 dark:text-slate-100">
-                      {item.word}
-                    </strong>{" "}
-                    &ndash;{" "}
-                    <span className="text-slate-600 dark:text-slate-300">
-                      {item.translation}
-                    </span>
-                  </p>
-                  {isSupported && (
-                    <SpeakerIcon
-                      onClick={() => speak(item.word, language.code)}
-                      disabled={isSpeaking}
-                    />
-                  )}
-                </div>
-                <div className="flex items-center gap-2">
-                  <p className="text-slate-500 dark:text-slate-400 italic pl-2 border-l-2 border-slate-200 dark:border-slate-600 ml-2 flex-grow">
+          {lesson[currentLessonIndex].lessonPlan.vocabulary &&
+            lesson[currentLessonIndex].lessonPlan.vocabulary.map(
+              (item, index) => (
+                <li key={index} className="text-sm space-y-1">
+                  <div className="flex items-center gap-2">
+                    <p className="flex-grow">
+                      <strong className="font-medium text-slate-800 dark:text-slate-100">
+                        {item.word}
+                      </strong>{" "}
+                      &ndash;{" "}
+                      <span className="text-slate-600 dark:text-slate-300">
+                        {item.translation}
+                      </span>
+                    </p>
+                    {isSupported && (
+                      <SpeakerIcon
+                        onClick={() => speak(item.word, language.code)}
+                        disabled={isSpeaking}
+                      />
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <p className="text-slate-500 dark:text-slate-400 italic pl-2 border-l-2 border-slate-200 dark:border-slate-600 ml-2 flex-grow">
+                      {item.example}
+                    </p>
+                    {isSupported && (
+                      <SpeakerIcon
+                        onClick={() => speak(item.example, language.code)}
+                        disabled={isSpeaking}
+                      />
+                    )}
+                  </div>
+                </li>
+              )
+            )}
+        </ul>
+      </SectionCard>
+
+      <SectionCard title="Grammar Points">
+        <ul className="space-y-4">
+          {lesson[currentLessonIndex].lessonPlan.grammar &&
+            lesson[currentLessonIndex].lessonPlan.grammar.map((item, index) => (
+              <li key={index} className="text-sm">
+                <strong className="block font-medium text-slate-800 dark:text-slate-100 mb-1">
+                  {item.point}
+                </strong>
+                <p className="text-slate-600 dark:text-slate-300">
+                  {item.explanation}
+                </p>
+                <div className="flex items-center gap-2 mt-1 bg-slate-100 dark:bg-slate-800 p-2 rounded-md">
+                  <p className="text-slate-500 dark:text-slate-400 italic flex-grow">
                     {item.example}
                   </p>
                   {isSupported && (
@@ -117,57 +146,33 @@ export const GeneratedLesson: React.FC<GeneratedLessonProps> = ({
                   )}
                 </div>
               </li>
-            )
-          )}
-        </ul>
-      </SectionCard>
-
-      <SectionCard title="Grammar Points">
-        <ul className="space-y-4">
-          {lesson[currentLessonIndex].lessonPlan.grammar.map((item, index) => (
-            <li key={index} className="text-sm">
-              <strong className="block font-medium text-slate-800 dark:text-slate-100 mb-1">
-                {item.point}
-              </strong>
-              <p className="text-slate-600 dark:text-slate-300">
-                {item.explanation}
-              </p>
-              <div className="flex items-center gap-2 mt-1 bg-slate-100 dark:bg-slate-800 p-2 rounded-md">
-                <p className="text-slate-500 dark:text-slate-400 italic flex-grow">
-                  {item.example}
-                </p>
-                {isSupported && (
-                  <SpeakerIcon
-                    onClick={() => speak(item.example, language.code)}
-                    disabled={isSpeaking}
-                  />
-                )}
-              </div>
-            </li>
-          ))}
+            ))}
         </ul>
       </SectionCard>
 
       <SectionCard title="Example Sentences">
         <ul className="space-y-3">
-          {lesson[currentLessonIndex].lessonPlan.examples.map((item, index) => (
-            <li key={index} className="text-sm">
-              <div className="flex items-center gap-2">
-                <p className="font-medium text-slate-800 dark:text-slate-100 flex-grow">
-                  {item.sentence}
-                </p>
-                {isSupported && (
-                  <SpeakerIcon
-                    onClick={() => speak(item.sentence, language.code)}
-                    disabled={isSpeaking}
-                  />
-                )}
-              </div>
-              <p className="text-slate-500 dark:text-slate-400">
-                {item.translation}
-              </p>
-            </li>
-          ))}
+          {lesson[currentLessonIndex].lessonPlan.examples &&
+            lesson[currentLessonIndex].lessonPlan.examples.map(
+              (item, index) => (
+                <li key={index} className="text-sm">
+                  <div className="flex items-center gap-2">
+                    <p className="font-medium text-slate-800 dark:text-slate-100 flex-grow">
+                      {item.sentence}
+                    </p>
+                    {isSupported && (
+                      <SpeakerIcon
+                        onClick={() => speak(item.sentence, language.code)}
+                        disabled={isSpeaking}
+                      />
+                    )}
+                  </div>
+                  <p className="text-slate-500 dark:text-slate-400">
+                    {item.translation}
+                  </p>
+                </li>
+              )
+            )}
         </ul>
       </SectionCard>
     </div>
