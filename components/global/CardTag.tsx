@@ -19,12 +19,12 @@ const CardTag = ({
   footer: React.ReactNode;
 }) => {
   return (
-    <Card>
+    <Card className="card-tag bg-white dark:bg-slate-800/50">
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
-      <CardContent className="card-tag">{content}</CardContent>
+      <CardContent>{content}</CardContent>
       <CardFooter>{footer}</CardFooter>
     </Card>
   );
