@@ -19,7 +19,7 @@ const CardTag = ({
   footer: React.ReactNode;
 }) => {
   return (
-    <Card className="min-w-xl">
+    <Card className="card-tag">
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>

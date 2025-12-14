@@ -39,7 +39,7 @@ export const GeneratedLesson: React.FC<GeneratedLessonProps> = ({
   );
 
   if (!language) return;
-  console.log(lesson);
+  // console.log(lesson);
   return (
     <div className="space-y-6">
       <div className="flex justify-between">

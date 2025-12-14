@@ -11,7 +11,7 @@ const AuthLayout = async ({ children }: { children: React.ReactNode }) => {
     redirect("/");
   }
   return (
-    <div className="flex flex-col justify-center items-center min-h-screen gap-6 p-6 md:p-10">
+    <div className="auth-layout">
       <Link
         href={"/"}
         className="flex items-center gap-2 self-center font-bold"
