@@ -5,7 +5,12 @@ import { motion } from "framer-motion";
 
 const Features = () => {
   return (
-    <section className="features">
+    <motion.section
+      className="features"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+    >
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -48,7 +53,7 @@ const Features = () => {
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 
