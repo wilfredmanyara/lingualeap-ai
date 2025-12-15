@@ -5,12 +5,7 @@ import { motion } from "framer-motion";
 
 const Features = () => {
   return (
-    <motion.section
-      className="features"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-    >
+    <section className="features">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -27,6 +22,14 @@ const Features = () => {
             <motion.div
               key={idx}
               whileHover={{ y: -5 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.1 * idx,
+                ease: "easeOut",
+              }}
               className="text-center p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 hover:shadow-lg transition-all duration-300"
             >
               <motion.div
@@ -53,7 +56,7 @@ const Features = () => {
           ))}
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 };
 
