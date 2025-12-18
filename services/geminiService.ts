@@ -93,6 +93,8 @@ export const generateLesson = async (
       },
     });
 
+    // console.log(response)
+
     const jsonText = response.text?.trim();
     const lessonData = JSON.parse(jsonText || "");
     return lessonData as LessonPlan;

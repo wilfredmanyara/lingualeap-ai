@@ -12,7 +12,6 @@ export async function lessongeneratorTrigger({
   try {
     await inngest.send({
       name: "lingualeap/lessongenerator",
-      id: "lingualeap-lessongenerator",
       data: { topic, proficiency, selectedLanguage, userId },
     });
   } catch (error) {
@@ -29,7 +28,6 @@ export async function translatorTrigger({
 }: translatorParams) {
   try {
     await inngest.send({
-      id: "lingualeap-translator",
       name: "lingualeap/translator",
       data: { sourceLangName, targetLangName, text, userId, selectedLanguage },
     });

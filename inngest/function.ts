@@ -22,7 +22,7 @@ export const lessongenerator = inngest.createFunction(
       }
     });
 
-    const Saved = await step.run("Save the translatedText", async () => {
+    const Saved = await step.run("Save the Lession", async () => {
       try {
         await addDoc(collection(db, "lessons"), {
           language: selectedLanguage,
