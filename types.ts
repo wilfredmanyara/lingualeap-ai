@@ -51,6 +51,7 @@ export interface lessongeneratorParams {
 }
 
 export interface translatorParams {
+  id?: string;
   text: string;
   sourceLangName: string;
   targetLangName: string;

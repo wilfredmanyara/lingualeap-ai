@@ -67,11 +67,11 @@ export const Translator: React.FC<TranslatorProps> = ({
         direction === "en-to-lang" ? selectedLanguage : "English";
 
       await translatorTrigger({
-        sourceLangName: sourceLangName,
-        targetLangName: targetLangName,
+        sourceLangName,
+        targetLangName,
         text: sourceText,
         userId: user.id,
-        selectedLanguage: selectedLanguage,
+        selectedLanguage,
       });
       setSourceText("");
       setPending(false);

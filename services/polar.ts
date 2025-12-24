@@ -24,7 +24,7 @@ export async function Checkout({
     products: [process.env.POLAR_PRODUCT_ID!],
     successUrl: `${process.env.NEXT_PUBLIC_URL}/dashboard`,
     externalCustomerId,
-    customerEmail,
+    customerEmail: customerEmail || undefined,
   });
 
   // console.log(result);

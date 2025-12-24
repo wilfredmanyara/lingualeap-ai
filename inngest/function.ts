@@ -1,6 +1,7 @@
 import { generateLesson, translateText } from "@/services/geminiService";
 import { inngest } from "./client";
 import { db } from "@/services/firebase";
+import { NonRetriableError } from "inngest";
 import { lessongeneratorParams, translatorParams } from "@/types";
 
 import { addDoc, collection, Timestamp } from "firebase/firestore";
@@ -24,6 +25,7 @@ export const lessongenerator = inngest.createFunction(
 
     const Saved = await step.run("Save the Lession", async () => {
       try {
+        if (!plan) throw new NonRetriableError("No lesson plan generated");
         await addDoc(collection(db, "lessons"), {
           language: selectedLanguage,
           proficiency: proficiency,
